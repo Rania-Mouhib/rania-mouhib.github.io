@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rania Mouhib — Data &amp; AI Engineer</title>
+<meta name="description" content="Rania Mouhib — Computer Engineer specializing in Data Analytics, BI and AI. Portfolio of BI dashboards, automation tools and software projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0F14;
+    --surface:#121822;
+    --surface-2:#1A2230;
+    --border:#242E3B;
+    --border-soft:#1B222C;
+    --text-primary:#ECEFF3;
+    --text-secondary:#8D97A6;
+    --text-tertiary:#5B6472;
+    --accent:#F2A93C;
+    --accent-dim:rgba(242,169,60,0.12);
+    --accent-soft:rgba(242,169,60,0.35);
+    --teal:#4FD1C5;
+    --teal-dim:rgba(79,209,197,0.12);
+    --radius:2px;
+    --max-w:1180px;
+    --font-display:'Space Grotesk', sans-serif;
+    --font-body:'IBM Plex Sans', sans-serif;
+    --font-mono:'IBM Plex Mono', monospace;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text-primary);
+    font-family:var(--font-body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  section{position:relative;}
+
+  ::selection{background:var(--accent-soft); color:#0B0F14;}
+
+  /* Focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+  }
+
+  .wrap{
+    max-width:var(--max-w);
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:16px;
+    height:1px;
+    background:var(--accent);
+    display:inline-block;
+  }
+
+  h1,h2,h3,h4{
+    font-family:var(--font-display);
+    font-weight:600;
+    letter-spacing:-0.01em;
+    color:var(--text-primary);
+  }
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:100;
+    background:rgba(11,15,20,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border-soft);
+  }
+  .nav-inner{
+    max-width:var(--max-w);
+    margin:0 auto;
+    padding:18px 32px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .nav-logo{
+    font-family:var(--font-mono);
+    font-size:14px;
+    letter-spacing:0.05em;
+    color:var(--text-primary);
+  }
+  .nav-logo span{color:var(--accent);}
+  .nav-links{
+    display:flex;
+    gap:36px;
+    align-items:center;
+  }
+  .nav-links a{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--text-secondary);
+    position:relative;
+    padding-bottom:4px;
+    transition:color .2s ease;
+  }
+  .nav-links a::after{
+    content:"";
+    position:absolute;
+    left:0; bottom:0;
+    width:0%;
+    height:1px;
+    background:var(--accent);
+    transition:width .25s ease;
+  }
+  .nav-links a:hover{color:var(--text-primary);}
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    letter-spacing:0.05em;
+    border:1px solid var(--border);
+    padding:8px 16px;
+    color:var(--text-primary) !important;
+    transition:border-color .2s ease, background .2s ease;
+  }
+  .nav-cta:hover{border-color:var(--accent); background:var(--accent-dim);}
+  .nav-toggle{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    background:none;
+    border:none;
+    cursor:pointer;
+    padding:6px;
+  }
+  .nav-toggle span{
+    width:22px; height:2px; background:var(--text-primary);
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding:120px 0 80px;
+    background:
+      radial-gradient(ellipse 60% 50% at 85% 10%, rgba(242,169,60,0.06), transparent),
+      radial-gradient(ellipse 50% 40% at 10% 90%, rgba(79,209,197,0.05), transparent);
+  }
+  .hero-inner{
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:64px;
+    align-items:center;
+  }
+  .hero-headline{
+    font-size:clamp(34px, 4.6vw, 58px);
+    line-height:1.08;
+    margin:22px 0 24px;
+  }
+  .hero-headline .accent-text{color:var(--accent);}
+  .hero-sub{
+    font-size:16.5px;
+    color:var(--text-secondary);
+    max-width:520px;
+    margin-bottom:36px;
+  }
+  .hero-sub strong{color:var(--text-primary); font-weight:600;}
+  .hero-ctas{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    font-family:var(--font-mono);
+    font-size:13px;
+    letter-spacing:0.04em;
+    padding:13px 22px;
+    border:1px solid var(--border);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition:all .2s ease;
+    cursor:pointer;
+  }
+  .btn-primary{
+    background:var(--accent);
+    border-color:var(--accent);
+    color:#0B0F14 !important;
+    font-weight:600;
+  }
+  .btn-primary:hover{background:#ffbb5c; border-color:#ffbb5c;}
+  .btn-ghost{color:var(--text-primary) !important;}
+  .btn-ghost:hover{border-color:var(--accent); color:var(--accent) !important;}
+
+  /* Hero panel (signature readout) */
+  .hero-panel{
+    position:relative;
+    border:1px solid var(--border);
+    background:var(--surface);
+    padding:28px;
+  }
+  .hero-panel::before, .hero-panel::after,
+  .corner-brackets::before, .corner-brackets::after{
+    content:"";
+    position:absolute;
+    width:14px; height:14px;
+    border-color:var(--accent);
+    border-style:solid;
+    border-width:0;
+  }
+  .hero-panel::before{ top:-1px; left:-1px; border-top-width:2px; border-left-width:2px;}
+  .hero-panel::after{ bottom:-1px; right:-1px; border-bottom-width:2px; border-right-width:2px;}
+
+  .hero-panel-label{
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:0.1em;
+    color:var(--text-tertiary);
+    text-transform:uppercase;
+    margin-bottom:18px;
+    display:flex;
+    justify-content:space-between;
+  }
+  .hero-grid-bg{
+    position:absolute;
+    inset:0;
+    opacity:0.35;
+    background-image:
+      linear-gradient(var(--border-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border-soft) 1px, transparent 1px);
+    background-size:24px 24px;
+    pointer-events:none;
+    animation:gridDrift 22s linear infinite;
+  }
+  @keyframes gridDrift{
+    from{background-position:0 0, 0 0;}
+    to{background-position:24px 24px, 24px 24px;}
+  }
+  .hero-stats{
+    position:relative;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1px;
+    background:var(--border);
+    border:1px solid var(--border);
+  }
+  .hero-stat{
+    background:var(--surface);
+    padding:20px;
+  }
+  .hero-stat-value{
+    font-family:var(--font-mono);
+    font-size:26px;
+    color:var(--accent);
+    font-weight:600;
+  }
+  .hero-stat-label{
+    font-family:var(--font-mono);
+    font-size:11px;
+    color:var(--text-secondary);
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    margin-top:6px;
+  }
+  .hero-focus{
+    position:relative;
+    margin-top:18px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .chip{
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    letter-spacing:0.03em;
+    padding:6px 11px;
+    border:1px solid var(--border);
+    color:var(--text-secondary);
+    background:var(--surface-2);
+  }
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section{padding:110px 0;}
+  .section-border-top{border-top:1px solid var(--border-soft);}
+  .section-head{
+    margin-bottom:56px;
+    max-width:640px;
+  }
+  .section-head h2{
+    font-size:clamp(28px, 3.2vw, 38px);
+    margin-top:14px;
+  }
+  .section-head p{
+    color:var(--text-secondary);
+    margin-top:14px;
+    font-size:15.5px;
+  }
+
+  /* reveal on scroll */
+  .reveal{
+    opacity:0;
+    transform:translateY(18px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .reveal.is-visible{opacity:1; transform:translateY(0);}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.3fr 0.7fr;
+    gap:56px;
+  }
+  .about-text p{
+    color:var(--text-secondary);
+    font-size:16px;
+    margin-bottom:18px;
+  }
+  .about-text strong{color:var(--text-primary); font-weight:600;}
+  .about-side{
+    border-left:1px solid var(--border);
+    padding-left:28px;
+  }
+  .about-fact{
+    padding:16px 0;
+    border-bottom:1px solid var(--border-soft);
+  }
+  .about-fact:last-child{border-bottom:none;}
+  .about-fact-label{
+    font-family:var(--font-mono);
+    font-size:11px;
+    color:var(--text-tertiary);
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    margin-bottom:6px;
+  }
+  .about-fact-value{font-size:14.5px; color:var(--text-primary);}
+
+  /* ---------- EXPERIENCE (timeline) ---------- */
+  .timeline{
+    position:relative;
+  }
+  .timeline::before{
+    content:"";
+    position:absolute;
+    left:130px;
+    top:6px; bottom:6px;
+    width:1px;
+    background:var(--border);
+  }
+  .tl-item{
+    display:grid;
+    grid-template-columns:130px 1fr;
+    gap:0;
+    position:relative;
+    padding-bottom:56px;
+  }
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-date{
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--text-tertiary);
+    padding-top:4px;
+  }
+  .tl-dot{
+    position:absolute;
+    left:126px;
+    top:8px;
+    width:9px; height:9px;
+    background:var(--bg);
+    border:2px solid var(--accent);
+    border-radius:50%;
+  }
+  .tl-content{
+    padding-left:36px;
+    border-left:1px solid transparent;
+  }
+  .tl-role{
+    font-family:var(--font-display);
+    font-size:19px;
+    font-weight:600;
+    color:var(--text-primary);
+  }
+  .tl-org{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    color:var(--accent);
+    margin-top:4px;
+    letter-spacing:0.03em;
+  }
+  .tl-list{
+    margin-top:14px;
+  }
+  .tl-list li{
+    color:var(--text-secondary);
+    font-size:14.5px;
+    padding-left:18px;
+    position:relative;
+    margin-bottom:9px;
+  }
+  .tl-list li::before{
+    content:"→";
+    position:absolute;
+    left:0;
+    color:var(--text-tertiary);
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .filters{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:44px;
+  }
+  .filter-btn{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:0.04em;
+    padding:9px 16px;
+    border:1px solid var(--border);
+    color:var(--text-secondary);
+    background:transparent;
+    cursor:pointer;
+    transition:all .2s ease;
+  }
+  .filter-btn:hover{color:var(--text-primary); border-color:var(--text-tertiary);}
+  .filter-btn.active{
+    background:var(--accent);
+    border-color:var(--accent);
+    color:#0B0F14;
+    font-weight:600;
+  }
+
+  .projects-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:24px;
+    margin-bottom:20px;
+  }
+  .card{
+    position:relative;
+    background:var(--surface);
+    border:1px solid var(--border);
+    padding:28px;
+    transition:border-color .25s ease, transform .25s ease;
+  }
+  .card.corner-brackets::before{top:-1px; left:-1px; border-top-width:2px; border-left-width:2px;}
+  .card.corner-brackets::after{bottom:-1px; right:-1px; border-bottom-width:2px; border-right-width:2px;}
+  .card:hover{border-color:var(--accent-soft); transform:translateY(-3px);}
+  .card.featured{grid-column:span 1;}
+  .card-tag{
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--text-tertiary);
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:16px;
+  }
+  .card-tag .cat{color:var(--teal);}
+  .card h3{
+    font-size:20px;
+    margin-bottom:10px;
+  }
+  .card-desc{
+    color:var(--text-secondary);
+    font-size:14.5px;
+    margin-bottom:16px;
+  }
+  .card-block-label{
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    color:var(--text-tertiary);
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    margin:14px 0 6px;
+  }
+  .stack{
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+    margin-top:14px;
+  }
+  .stack span{
+    font-family:var(--font-mono);
+    font-size:11px;
+    color:var(--text-secondary);
+    border:1px solid var(--border);
+    padding:4px 9px;
+  }
+  .card-links{
+    display:flex;
+    gap:16px;
+    margin-top:20px;
+  }
+  .card-links a{
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--accent);
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    border-bottom:1px solid transparent;
+    transition:border-color .2s ease;
+  }
+  .card-links a:hover{border-bottom-color:var(--accent);}
+  .card-note{
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    color:var(--text-tertiary);
+    margin-top:20px;
+    font-style:italic;
+  }
+
+  .secondary-head{
+    margin:64px 0 24px;
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--text-tertiary);
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .secondary-head::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:var(--border-soft);
+  }
+  .secondary-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:20px;
+  }
+  .mini-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    padding:22px;
+    transition:border-color .2s ease;
+  }
+  .mini-card:hover{border-color:var(--text-tertiary);}
+  .mini-card h4{
+    font-size:15.5px;
+    margin-bottom:8px;
+  }
+  .mini-card p{
+    color:var(--text-secondary);
+    font-size:13.5px;
+    margin-bottom:12px;
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:1px;
+    background:var(--border);
+    border:1px solid var(--border);
+  }
+  .skill-block{
+    background:var(--surface);
+    padding:28px;
+  }
+  .skill-block h3{
+    font-size:14px;
+    font-family:var(--font-mono);
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--accent);
+    margin-bottom:16px;
+  }
+  .skill-tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .skill-tags span{
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--text-secondary);
+    border:1px solid var(--border);
+    padding:6px 11px;
+    background:var(--surface-2);
+  }
+
+  .cert-strip{
+    margin-top:40px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .cert-strip span{
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    color:var(--text-tertiary);
+    border:1px solid var(--border-soft);
+    padding:6px 12px;
+  }
+
+  /* ---------- EDUCATION ---------- */
+  .edu-item{
+    display:grid;
+    grid-template-columns:150px 1fr;
+    gap:0;
+    padding:24px 0;
+    border-bottom:1px solid var(--border-soft);
+  }
+  .edu-item:last-child{border-bottom:none;}
+  .edu-date{
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--text-tertiary);
+  }
+  .edu-title{
+    font-family:var(--font-display);
+    font-size:18px;
+    font-weight:600;
+  }
+  .edu-sub{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    color:var(--accent);
+    margin:5px 0 10px;
+  }
+  .edu-item ul li{
+    color:var(--text-secondary);
+    font-size:14px;
+    margin-bottom:5px;
+    padding-left:16px;
+    position:relative;
+  }
+  .edu-item ul li::before{
+    content:"→";
+    position:absolute; left:0; color:var(--text-tertiary);
+  }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  .contact-section{
+    background:var(--surface);
+    border-top:1px solid var(--border);
+    padding:100px 0 40px;
+  }
+  .contact-inner{text-align:left;}
+  .contact-inner h2{
+    font-size:clamp(30px, 4vw, 46px);
+    max-width:680px;
+    margin-top:16px;
+  }
+  .contact-inner .accent-text{color:var(--accent);}
+  .contact-links{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+    margin-top:38px;
+  }
+  .contact-link-card{
+    border:1px solid var(--border);
+    padding:20px 24px;
+    min-width:220px;
+    flex:1;
+    transition:border-color .2s ease, transform .2s ease;
+  }
+  .contact-link-card:hover{border-color:var(--accent-soft); transform:translateY(-2px);}
+  .contact-link-label{
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    color:var(--text-tertiary);
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    margin-bottom:8px;
+  }
+  .contact-link-value{
+    font-family:var(--font-mono);
+    font-size:14.5px;
+    color:var(--text-primary);
+  }
+  .footer-bottom{
+    margin-top:70px;
+    padding-top:24px;
+    border-top:1px solid var(--border-soft);
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    color:var(--text-tertiary);
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:980px){
+    .hero-inner{grid-template-columns:1fr; gap:48px;}
+    .about-grid{grid-template-columns:1fr; gap:40px;}
+    .about-side{border-left:none; border-top:1px solid var(--border); padding-left:0; padding-top:24px;}
+    .projects-grid{grid-template-columns:repeat(2,1fr);}
+    .secondary-grid{grid-template-columns:repeat(2,1fr);}
+    .skills-grid{grid-template-columns:1fr;}
+  }
+
+  @media (max-width:768px){
+    .nav-links{
+      position:fixed;
+      top:60px; left:0; right:0;
+      background:var(--bg);
+      border-bottom:1px solid var(--border);
+      flex-direction:column;
+      align-items:flex-start;
+      padding:24px 32px;
+      gap:20px;
+      transform:translateY(-150%);
+      opacity:0;
+      transition:transform .3s ease, opacity .3s ease;
+    }
+    .nav-links.open{transform:translateY(0); opacity:1;}
+    .nav-toggle{display:flex;}
+    .section{padding:72px 0;}
+    .hero{padding-top:100px;}
+    .projects-grid{grid-template-columns:1fr;}
+    .secondary-grid{grid-template-columns:1fr;}
+    .timeline::before{left:14px;}
+    .tl-item{grid-template-columns:1fr;}
+    .tl-dot{left:10px; top:2px;}
+    .tl-content{padding-left:36px; margin-top:2px;}
+    .tl-date{padding-left:36px;}
+    .edu-item{grid-template-columns:1fr; gap:8px;}
+    .wrap{padding:0 22px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo">RANIA<span>.</span>MOUHIB</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="wrap hero-inner">
+    <div>
+      <div class="eyebrow">Data &amp; AI Engineer · Casablanca, Morocco</div>
+      <h1 class="hero-headline">I turn operational data into <span class="accent-text">dashboards, applications, and automation</span> that people actually use.</h1>
+      <p class="hero-sub">Computer engineering graduate from <strong>ENSAM Casablanca</strong> (Computer Engineering &amp; Artificial Intelligence). Over the past three years I've built Power BI dashboards for aerospace maintenance planning, a Django stock-management system running at a manufacturing plant, and automated reporting tools that replaced manual Excel work — across aviation, automotive electronics, and aerospace.</p>
+      <div class="hero-ctas">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="assets/cv/Rania_Mouhib_CV.pdf" class="btn btn-ghost" download>Download CV</a>
+        <a href="#contact" class="btn btn-ghost">Contact Me</a>
+      </div>
+    </div>
+
+    <div class="hero-panel corner-brackets">
+      <div class="hero-grid-bg"></div>
+      <div class="hero-panel-label">
+        <span>PROFILE_SNAPSHOT</span>
+        <span>ENSAM · 2025</span>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-value">04</div>
+          <div class="hero-stat-label">Internships</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value">03</div>
+          <div class="hero-stat-label">Industries</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value">02</div>
+          <div class="hero-stat-label">Years exp.</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value">03</div>
+          <div class="hero-stat-label">Languages</div>
+        </div>
+      </div>
+      <div class="hero-focus">
+        <span class="chip">Power BI / DAX</span>
+        <span class="chip">Python</span>
+        <span class="chip">Django</span>
+        <span class="chip">SQL</span>
+        <span class="chip">VBA / ETL</span>
+        <span class="chip">OpenCV</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section section-border-top reveal" id="about">
+  <div class="wrap about-grid">
+    <div class="about-text">
+      <div class="eyebrow">About</div>
+      <h2 style="margin:14px 0 24px;">From spreadsheets to systems</h2>
+      <p>I started my engineering path at ENSAM Casablanca in a computer engineering track specializing in <strong>artificial intelligence</strong>, and spent every internship since testing that specialization against real operational problems rather than classroom ones.</p>
+      <p>At <strong>Amadeus Morocco</strong> that meant learning how airline reservation data becomes a customer-experience story in Power BI. At <strong>LEONI Bouskoura</strong> it meant building a Django application, StockHub, so the IT department could stop tracking incoming and outgoing stock by hand. At <strong>SAESM (Safran Aircraft Engine Services Morocco)</strong>, across two internships, it meant building the Power BI dashboards and VBA automation that planning teams use to track tooling allocation, charge/capacity gaps, and test-bench performance on aircraft engines.</p>
+      <p>What connects these is the same pattern: find the manual, spreadsheet-driven process, and replace it with something structured, automated, and visual. That's the kind of Data Analyst / BI / Data Engineering work I want to keep doing.</p>
+    </div>
+    <div class="about-side">
+      <div class="about-fact">
+        <div class="about-fact-label">Location</div>
+        <div class="about-fact-value">Casablanca, Morocco</div>
+      </div>
+      <div class="about-fact">
+        <div class="about-fact-label">Education</div>
+        <div class="about-fact-value">State Engineer, Computer Engineering &amp; AI — ENSAM Casablanca, 2025</div>
+      </div>
+      <div class="about-fact">
+        <div class="about-fact-label">Focus areas</div>
+        <div class="about-fact-value">Data Analytics · BI Engineering · Data Engineering · AI/ML</div>
+      </div>
+      <div class="about-fact">
+        <div class="about-fact-label">Languages</div>
+        <div class="about-fact-value">Arabic · French · English</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section section-border-top reveal" id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Experience</div>
+      <h2>Four internships, one throughline</h2>
+      <p>Each role added a different layer — reporting, applications, automation — on top of the same core skill: turning raw operational data into something a team can actually act on.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date">Feb — Jun<br>2026</div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="tl-role">Data Scientist Intern</div>
+          <div class="tl-org">SAESM — Safran Aircraft Engine Services Morocco</div>
+          <ul class="tl-list">
+            <li>Built an Excel/VBA tool to monitor and visualize engine test bench performance, including automated data extraction, performance chart generation, and KPI reporting.</li>
+            <li>Tracked test bench events and recorded engine dimensional measurements from assembly reports.</li>
+            <li>Automated calibration tracking for balancing machines by consolidating Excel files, comparing results against reference standards, and visualizing historical deviations.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">Feb — Jul<br>2025</div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="tl-role">Data Analyst Intern — Final Year Project</div>
+          <div class="tl-org">SAESM — Safran Aircraft Engine Services Morocco</div>
+          <ul class="tl-list">
+            <li>Analyzed charge/capacity gaps in an aerospace maintenance environment and identified planning imbalances.</li>
+            <li>Monitored and optimized aircraft tooling management — availability, allocation, and equipment utilization.</li>
+            <li>Built Power BI dashboards for charge/capacity KPIs and automated data processing with VBA.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">Jul — Aug<br>2024</div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="tl-role">Web Development &amp; Data Intern</div>
+          <div class="tl-org">LEONI Bouskoura</div>
+          <ul class="tl-list">
+            <li>Developed StockHub, a Django web application for managing incoming and outgoing stock within the IT department.</li>
+            <li>Used PostgreSQL, HTML/CSS, JavaScript, and Chart.js for data visualization.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">Jul — Aug<br>2023</div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="tl-role">Data Analyst Intern</div>
+          <div class="tl-org">Amadeus Morocco</div>
+          <ul class="tl-list">
+            <li>Trained on Amadeus Selling Platform Connect for airline reservation systems.</li>
+            <li>Built a Power BI project analyzing and improving customer experience in the airline sector.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section section-border-top reveal" id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Projects</div>
+      <h2>Selected work</h2>
+      <p>A mix of workplace deliverables and independent builds. Filter by category to see how the data, AI, and software sides connect.</p>
+    </div>
+
+    <div class="filters" id="filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="bi">Data &amp; BI</button>
+      <button class="filter-btn" data-filter="ai">AI / ML</button>
+      <button class="filter-btn" data-filter="sw">Software Development</button>
+      <button class="filter-btn" data-filter="auto">Automation</button>
+    </div>
+
+    <div class="projects-grid" id="projectsGrid">
+
+      <div class="card corner-brackets featured" data-cats="sw auto">
+        <div class="card-tag"><span>PRJ.01</span><span class="cat">Software Development · Automation</span></div>
+        <h3>StockHub — Stock Management System</h3>
+        <p class="card-desc">A Django web application built during my internship at LEONI Bouskoura to replace manual stock tracking in the IT department. Manages incoming and outgoing stock across the plant's warehouse racks (BSK1–BSK4 zones), with login-protected views and live inventory dashboards.</p>
+        <div class="card-block-label">What it does</div>
+        <p class="card-desc" style="margin-bottom:0;">Separate modules for incoming and outgoing articles, inventory typing/models, and rack-level location tracking, with Chart.js dashboards for stock visualization. I iterated on this across two builds — the second (StockHub-2.0) is the version I'd point a recruiter to.</p>
+        <div class="stack">
+          <span>Django</span><span>Python</span><span>PostgreSQL</span><span>Chart.js</span><span>HTML/CSS/JS</span>
+        </div>
+        <div class="card-links">
+          <a href="https://github.com/Rania-Mouhib/StockHub-2.0" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="card corner-brackets featured" data-cats="bi auto">
+        <div class="card-tag"><span>PRJ.02</span><span class="cat">Data &amp; BI · Automation</span></div>
+        <h3>Aerospace Tooling &amp; Test Bench Analytics</h3>
+        <p class="card-desc">Two internships at SAESM (Safran Aircraft Engine Services Morocco) built toward the same goal: give planning and maintenance teams a clear, automated view of aircraft tooling and test bench performance instead of manual tracking.</p>
+        <div class="card-block-label">What I built</div>
+        <p class="card-desc" style="margin-bottom:0;">Power BI dashboards tracking charge/capacity KPIs and tooling allocation/utilization; an Excel/VBA tool for automated test-bench data extraction, performance charts, and calibration deviation tracking across balancing machines.</p>
+        <div class="stack">
+          <span>Power BI</span><span>DAX</span><span>Power Query</span><span>VBA</span><span>Excel</span><span>SAP</span>
+        </div>
+        <p class="card-note">Confidential aerospace engagement — no public repository available.</p>
+      </div>
+
+      <div class="card corner-brackets" data-cats="sw">
+        <div class="card-tag"><span>PRJ.03</span><span class="cat">Software Development</span></div>
+        <h3>Visitor Management System</h3>
+        <p class="card-desc">A full-stack Spring Boot application for managing site visitors — registration, host assignment, security checks, badge issuance, and event tracking — with a proper layered architecture.</p>
+        <div class="card-block-label">Architecture</div>
+        <p class="card-desc" style="margin-bottom:0;">Controllers, services, and repositories separated by domain (Visitor, Host, Security, Badge, Event), backed by MySQL with Thymeleaf server-rendered views.</p>
+        <div class="stack">
+          <span>Java</span><span>Spring Boot</span><span>MySQL</span><span>Thymeleaf</span>
+        </div>
+        <div class="card-links">
+          <a href="https://github.com/Rania-Mouhib/visitor-management-system" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="card corner-brackets" data-cats="ai sw">
+        <div class="card-tag"><span>PRJ.04</span><span class="cat">AI / ML · Software Development</span></div>
+        <h3>TeeChroma — AI T-Shirt Customizer</h3>
+        <p class="card-desc">A collaborative project (built evenly with a teammate) combining a live 3D garment customizer with AI-generated design suggestions from text prompts.</p>
+        <div class="card-block-label">What it does</div>
+        <p class="card-desc" style="margin-bottom:0;">Real-time 3D t-shirt rendering and customization with React Three Fiber, plus an OpenAI-powered flow for generating design ideas from user prompts.</p>
+        <div class="stack">
+          <span>React</span><span>Three.js</span><span>React Three Fiber</span><span>OpenAI API</span>
+        </div>
+        <div class="card-links">
+          <a href="https://github.com/Rania-Mouhib/TeeChroma" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="secondary-head">Additional projects</div>
+    <div class="secondary-grid">
+      <div class="mini-card" data-cats="bi">
+        <h4>Customer Experience Report — Amadeus</h4>
+        <p>Power BI report analyzing and improving customer experience in the airline sector, built during my Amadeus Morocco internship.</p>
+        <div class="stack"><span>Power BI</span></div>
+      </div>
+      <div class="mini-card" data-cats="ai">
+        <h4>Attendance Detection System</h4>
+        <p>A face recognition system for automated attendance tracking, matching captured faces against a stored local image database.</p>
+        <div class="stack"><span>Python</span><span>OpenCV</span></div>
+      </div>
+      <div class="mini-card" data-cats="ai auto">
+        <h4>"Glitch" Voice Assistant</h4>
+        <p>A Python voice assistant handling web search and agenda management through voice commands, with speech recognition and request processing.</p>
+        <div class="stack"><span>Python</span><span>Speech Recognition</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section section-border-top reveal" id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Skills</div>
+      <h2>Technical toolkit</h2>
+      <p>Organized by how I actually use these — not a flat list.</p>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-block">
+        <h3>Data &amp; BI</h3>
+        <div class="skill-tags">
+          <span>Power BI</span><span>DAX</span><span>Power Query</span><span>Excel / VBA</span>
+          <span>ETL</span><span>SAP</span><span>Oracle</span><span>SQL</span><span>R</span><span>MATLAB</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <h3>AI &amp; Machine Learning</h3>
+        <div class="skill-tags">
+          <span>Python</span><span>TensorFlow</span><span>OpenCV</span><span>Supervised Learning</span>
+          <span>OpenAI API</span><span>Data Visualization</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <h3>Web &amp; Software Development</h3>
+        <div class="skill-tags">
+          <span>Django</span><span>React</span><span>REST APIs</span><span>Spring</span>
+          <span>JavaScript</span><span>Java</span><span>C</span><span>PHP</span><span>HTML/CSS</span><span>MongoDB</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <h3>Tools &amp; Platforms</h3>
+        <div class="skill-tags">
+          <span>Git / GitHub</span><span>Docker</span><span>Arduino</span><span>Catia</span>
+          <span>Blender</span><span>Unity</span><span>LaTeX</span><span>Microsoft Office</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cert-strip">
+      <span>Linux Essentials — Cisco</span>
+      <span>Introduction to Cybersecurity — Cisco</span>
+      <span>Ethical Hacker — Udemy</span>
+      <span>SOLID Principles in Unity</span>
+      <span>Teamwork Skills — Coursera</span>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="section section-border-top reveal" id="education">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Education</div>
+      <h2>Academic background</h2>
+    </div>
+
+    <div class="edu-item">
+      <div class="edu-date">2020 — 2025</div>
+      <div>
+        <div class="edu-title">ENSAM Casablanca — National School of Arts and Crafts</div>
+        <div class="edu-sub">State Engineering Diploma, Computer Engineering &amp; Artificial Intelligence</div>
+        <ul>
+          <li>Integrated preparatory cycle, 2020–2022</li>
+          <li>Engineering cycle specializing in Computer Engineering &amp; AI, 2022–2025</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="edu-item">
+      <div class="edu-date">2019 — 2020</div>
+      <div>
+        <div class="edu-title">Ben M'sik High School</div>
+        <div class="edu-sub">Baccalaureate, Physical Sciences</div>
+        <ul>
+          <li>Graduated with honors</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<footer class="contact-section" id="contact">
+  <div class="wrap contact-inner">
+    <div class="eyebrow">Contact</div>
+    <h2>Open to Data Analyst, BI, Data Engineering, and AI/ML roles — <span class="accent-text">let's talk.</span></h2>
+
+    <div class="contact-links">
+      <a class="contact-link-card" href="mailto:mouhib.rania.mr@gmail.com">
+        <div class="contact-link-label">Email</div>
+        <div class="contact-link-value">mouhib.rania.mr@gmail.com</div>
+      </a>
+      <a class="contact-link-card" href="https://www.linkedin.com/in/rania-mouhib-733aa924a" target="_blank" rel="noopener">
+        <div class="contact-link-label">LinkedIn</div>
+        <div class="contact-link-value">in/rania-mouhib</div>
+      </a>
+      <a class="contact-link-card" href="https://github.com/Rania-Mouhib" target="_blank" rel="noopener">
+        <div class="contact-link-label">GitHub</div>
+        <div class="contact-link-value">Rania-Mouhib</div>
+      </a>
+      <a class="contact-link-card" href="assets/cv/Rania_Mouhib_CV.pdf" download>
+        <div class="contact-link-label">Resume</div>
+        <div class="contact-link-value">Download CV ↓</div>
+      </a>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Rania Mouhib. Casablanca, Morocco.</span>
+      <span>Built with HTML, CSS &amp; JavaScript.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen);
+  });
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Project filtering
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('#projectsGrid .card, .secondary-grid .mini-card');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+
+      cards.forEach(card => {
+        const cats = card.dataset.cats ? card.dataset.cats.split(' ') : [];
+        const show = filter === 'all' || cats.includes(filter);
+        card.style.display = show ? '' : 'none';
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
